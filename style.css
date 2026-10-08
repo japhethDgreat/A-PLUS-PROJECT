@@ -1,0 +1,190 @@
+  * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            backgroun-color: #111;
+            font-family: Arial, sans-serif;
+        }
+
+        /* NAVBAR */
+        nav {
+            height: 70px;
+            width: 100%;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10%;
+            border-bottom: 1px solid gold;
+        }
+
+        /* LOGO */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+           
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-text strong {
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: #999;
+            font-size: 7px;
+            letter-spacing: 3px;
+            margin-top: 4px;
+        }
+
+        /* NAV LINKS */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #e0b544;
+        }
+
+        /* ACTIVE LINK */
+        .nav-links .active {
+            color: #e0b544;
+        }
+
+        .nav-links .active::after {
+            content: "";
+            position: absolute;
+            width: 28px;
+            height: 2px;
+            background-color: #e0b544;
+            left: 50%;
+            bottom: -12px;
+            transform: translateX(-50%);
+        }
+
+        /* BOOK BUTTON */
+        .book-btn {
+            background-color: #e0b544;
+            color: #111;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background-color: #f0c85b;
+            transform: translateY(-2px);
+        }
+
+      /* HERO SECTION */
+
+.hero {
+    height: 90vh;
+    min-height: 600px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 8%;
+
+    background-image: 
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.9),
+            rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.2)
+        ),
+        url("images/barber-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+    color: white;
+}
+
+.hero-subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 70px;
+    line-height: 1.05;
+    margin: 0 0 25px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #d4af37;
+}
+
+.hero-text {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 35px;
+    color: #ddd;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-buttons a {
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #d4af37;
+    color: #111;
+}
+
+.btn-primary:hover {
+    background-color: white;
+}
+
+.btn-secondary {
+   background-color:#d4af37;
+    color:#111 ;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+   
+}
