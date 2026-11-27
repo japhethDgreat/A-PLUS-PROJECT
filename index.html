@@ -1,19 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cuts & Crown</title>
+
+    <title>Cuts & Crown | Premium Barber Salon</title>
+
+    <!-- FAVICON -->
     <link rel="icon" href="images/logo.png" type="image/png">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <nav>
+    <!-- ================= NAVIGATION BAR ================= -->
 
-        <!-- LOGO -->
-        <a href="#" class="logo">
-         <img src="images/logo.png" alt="Company Logo" width="50">
+    <nav>
+        <a href="#home" class="logo">
+            <img src="images/logo.png" alt="Cuts & Crown Logo" width="50">
 
             <div class="logo-text">
                 <strong>CUTS & CROWN</strong>
@@ -21,61 +29,692 @@
             </div>
         </a>
 
-
-        <!-- NAVIGATION -->
         <ul class="nav-links">
-            <li>
-                <a href="#" class="active">Home</a>
-            </li>
-
-            <li>
-                <a href="#">Services</a>
-            </li>
-
-            <li>
-                <a href="#">Hairstyles</a>
-            </li>
-
-            <li>
-                <a href="#">Reviews</a>
-            </li>
-
-            <li>
-                <a href="#">Contact</a>
-            </li>
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#barbers">Our Barbers</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
-
-
-        <!-- BOOK APPOINTMENT -->
-        <a href="#" class="book-btn">
-            📅 &nbsp; Book Appointment
-        </a>
-
     </nav>
 
-   <!-- HERO SECTION -->
-   <section class="hero" id="home">
 
-    <div class="hero-content">
+    <!-- ================= HERO SECTION ================= -->
 
-        <p class="hero-subtitle">WELCOME TO OUR BARBERSHOP</p>
+    <section class="hero" id="home">
 
-        <h1>
-            LOOK SHARP.<br>
-            FEEL <span>CONFIDENT.</span>
-        </h1>
+        <div class="hero-content">
+            <p class="hero-subtitle">WELCOME TO OUR BARBERSHOP</p>
 
-        <p class="hero-text">
-            Premium cuts, clean fades, and fresh styles
-            crafted to bring out your best look.
-        </p>
-<div class="hero-buttons">
-    <a href="#booking" class="btn-primary">📅 Book an Appointment</a>
+            <h1>
+                LOOK SHARP.<br>
+                FEEL <span>CONFIDENT.</span>
+            </h1>
 
-    <a href="#barbers" class="btn-secondary">✂️ View Barbers</a>
-</div>
-    </div>
+            <p class="hero-text">
+                Premium cuts, clean fades, and fresh styles
+                crafted to bring out your best look.
+            </p>
 
-</section>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary">
+                    📅 Book an Appointment
+                </a>
+            </div>
+        </div>
+
+        <!-- HERO SLIDESHOW -->
+
+        <div class="hero-slideshow">
+            <img src="images/H1.png" alt="Black man with a low taper fade">
+            <img src="images/H2.png" alt="Black man with an afro haircut">
+            <img src="images/H3.png" alt="Black man with twist hairstyle">
+            <img src="images/H4.png" alt="Black man with a modern haircut">
+            <img src="images/H5.png" alt="Black man with a textured haircut">
+            <img src="images/H6.png" alt="Black man with a fade haircut">
+            <img src="images/H7.png" alt="Black man with a stylish haircut">
+            <img src="images/H8.png" alt="Black man with a fresh haircut">
+            <img src="images/H9.png" alt="Black man with a modern fade">
+            <img src="images/H10.png" alt="Black man with a neat hairstyle">
+            <img src="images/H11.png" alt="Black man with a clean haircut">
+            <img src="images/H12.png" alt="Black man with a stylish fade">
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICES SECTION ================= -->
+
+    <section class="service-list" id="services">
+
+        <div class="container">
+            <div class="service-heading">
+                <p>WHAT WE DO</p>
+                <h2>THE SERVICES <span>WE OFFER</span></h2>
+
+                <p>
+                    Everything you need to look sharp and feel your best.
+                </p>
+            </div>
+        </div>
+
+        <!-- SERVICES GRID -->
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <img src="images/haircut.png" alt="Classic Haircut">
+
+                <div class="service-info">
+                    <h3>Classic Haircut</h3>
+                    <p>
+                        Your preferred haircut, tailored to your
+                        personal style. Discuss your desired look
+                        with your barber when you arrive.
+                    </p>
+                    <button class="add-service-btn" data-service="Classic Haircut">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/beard grooming.png" alt="Beard Grooming">
+
+                <div class="service-info">
+                    <h3>Beard Grooming</h3>
+                    <p>
+                        Professional beard shaping, trimming
+                        and detailing for a polished finish.
+                    </p>
+                    <button class="add-service-btn" data-service="Beard Grooming">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/hair washing.png" alt="Hair Washing">
+
+                <div class="service-info">
+                    <h3>Hair Washing</h3>
+                    <p>
+                        A refreshing wash to cleanse your scalp
+                        and leave your hair feeling fresh.
+                    </p>
+                    <button class="add-service-btn" data-service="Hair Washing">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/hair dyeing.png" alt="Hair Dyeing">
+
+                <div class="service-info">
+                    <h3>Hair Dyeing</h3>
+                    <p>
+                        Professional hair colouring to give
+                        your look a new dimension.
+                    </p>
+                    <button class="add-service-btn" data-service="Hair Dyeing">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/facial treatment.png" alt="Facial Treatment">
+
+                <div class="service-info">
+                    <h3>Facial Treatment</h3>
+                    <p>
+                        Give your skin the attention it deserves.
+                        Enjoy a refreshing treatment designed to
+                        cleanse, nourish and revitalise.
+                    </p>
+                    <button class="add-service-btn" data-service="Facial Treatment">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/hair restoration.png" alt="Hair Restoration">
+
+                <div class="service-info">
+                    <h3>Hair Restoration</h3>
+                    <p>
+                        Give your hair a fresh start. Targeted hair
+                        and scalp treatments designed to support
+                        healthier-looking hair.
+                    </p>
+                    <button class="add-service-btn" data-service="Hair Restoration">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/hair styling.png" alt="Hair Styling">
+
+                <div class="service-info">
+                    <h3>Hair Styling</h3>
+                    <p>
+                        The finishing touch matters. Get your hair
+                        styled, shaped and perfected to complement
+                        your personal look.
+                    </p>
+                    <button class="add-service-btn" data-service="Hair Styling">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/hot towel shave.png" alt="Hot Towel Shave">
+
+                <div class="service-info">
+                    <h3>Hot Towel Shave</h3>
+                    <p>
+                        A timeless grooming experience. Warm towels,
+                        a close shave and a smooth finish.
+                        Classic luxury, done right.
+                    </p>
+                    <button class="add-service-btn" data-service="Hot Towel Shave">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/scalp massage.png" alt="Scalp Massage">
+
+                <div class="service-info">
+                    <h3>Scalp Massage</h3>
+                    <p>
+                        Take a moment to unwind. Relax with a soothing
+                        scalp massage that helps ease tension and
+                        leaves you feeling refreshed.
+                    </p>
+                    <button class="add-service-btn" data-service="Scalp Massage">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/manicure.png" alt="Manicure">
+
+                <div class="service-info">
+                    <h3>Manicure</h3>
+                    <p>
+                        Even men deserve professional manicure
+                        treatments! Well-groomed doesn't stop at
+                        your haircut. Keep your hands and nails
+                        clean, neat and looking their best.
+                    </p>
+                    <button class="add-service-btn" data-service="Manicure">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/deep pore cleansing.png" alt="Deep Pore Cleansing">
+
+                <div class="service-info">
+                    <h3>Deep Pore Cleansing</h3>
+                    <p>
+                        Go beyond the surface. A deep-cleansing
+                        treatment that helps remove excess oil,
+                        impurities and buildup for a fresher complexion.
+                    </p>
+                    <button class="add-service-btn" data-service="Deep Pore Cleansing">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="images/facials.png" alt="Facials">
+
+                <div class="service-info">
+                    <h3>Facials</h3>
+                    <p>
+                        Because great grooming goes beyond the haircut.
+                        Treat your skin to a refreshing facial for a
+                        healthier, revitalised appearance.
+                    </p>
+                    <button class="add-service-btn" data-service="Facials">
+                        ADD TO SELECTION +
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOM GROOMING PACKAGE -->
+
+        <div class="custom-package">
+
+            <div class="package-heading">
+                <span>✦</span>
+
+                <h3>BUILD YOUR OWN GROOMING PACKAGE</h3>
+
+                <p>
+                    Can't settle for just one?
+                    Combine multiple services and create
+                    your own grooming experience.
+                </p>
+            </div>
+
+            <!-- SELECTION SUMMARY -->
+
+            <div class="selection-summary">
+
+                <h3>YOUR SELECTED SERVICES</h3>
+
+                <p id="selection-message">
+                    You haven't selected any services yet.
+                </p>
+
+                <ul id="selected-services"></ul>
+
+                <div class="selection-actions">
+                    <button id="clear-services" type="button">
+                        CLEAR SELECTION
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= OUR BARBERS SECTION ================= -->
+
+    <section class="barbers-section" id="barbers">
+
+        <div class="barbers-heading">
+            <p>MEET THE TEAM</p>
+            <h2>OUR BARBERS</h2>
+
+            <span>
+                Skilled hands. Sharp cuts. Exceptional service.
+            </span>
+        </div>
+
+        <!-- BARBERS GRID -->
+
+        <div class="barbers-grid">
+
+            <div class="barber-card" data-barber="Prince">
+                <img src="images/barber1.png" alt="Prince">
+                <div class="barber-info">
+                    <h3>Prince</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+            <div class="barber-card" data-barber="Christian">
+                <img src="images/barber2.png" alt="Christian">
+                <div class="barber-info">
+                    <h3>Christian</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+            <div class="barber-card" data-barber="Chuks">
+                <img src="images/barber3.png" alt="Chuks">
+                <div class="barber-info">
+                    <h3>Chuks</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+            <div class="barber-card" data-barber="Nicholas">
+                <img src="images/barber4.png" alt="Nicholas">
+                <div class="barber-info">
+                    <h3>Nicholas</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+            <div class="barber-card" data-barber="Ibrahim">
+                <img src="images/barber5.png" alt="Ibrahim">
+                <div class="barber-info">
+                    <h3> Ibrahim</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+            <div class="barber-card" data-barber="Nate">
+                <img src="images/barber6.png" alt="Nate">
+                <div class="barber-info">
+                    <h3>Nate</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+            <div class="barber-card" data-barber="Abel">
+                <img src="images/barber10.png" alt="Abel">
+                <div class="barber-info">
+                    <h3>Abel</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+            <div class="barber-card" data-barber="Unc">
+                <img src="images/barber8.png" alt="Unc">
+                <div class="barber-info">
+                    <h3>Unc</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+            <div class="barber-card" data-barber="Pelumi">
+                <img src="images/barber9.png" alt="Pelumi">
+                <div class="barber-info">
+                    <h3>Pelumi</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+            <div class="barber-card" data-barber="Ahmed">
+                <img src="images/barber7.png" alt="Ahmed">
+                <div class="barber-info">
+                    <h3>Ahmed</h3>
+                    <p>Professional Barber</p>
+                    <button class="select-barber-btn" type="button">SELECT BARBER</button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- BARBER INSTRUCTION -->
+
+        <div class="barber-instruction">
+            <h1>
+                <span class="word1">SELECT</span>
+                <span class="word2">YOUR</span>
+                <span class="word3">BARBER</span>
+                <span class="word4">OF</span>
+                <span class="word5">CHOICE</span>
+                <span class="word6">!!!</span>
+            </h1>
+        </div>
+
+
+        <!-- FINAL BOOKING BUTTON -->
+
+        <div class="final-booking-action" id="final-booking-action" hidden>
+            <p>
+                Your services and barber have been selected.
+            </p>
+
+            <button id="proceed-booking" type="button">
+                PROCEED TO BOOKING →
+            </button>
+        </div>
+
+
+        <!-- ================= BOOKING FORM ================= -->
+
+        <div class="booking-form-container" id="booking-form-container" hidden>
+
+            <h2>COMPLETE YOUR BOOKING</h2>
+
+            <p class="booking-intro">
+                Just a few more details and you're all set.
+            </p>
+
+
+            <!-- SELECTED SERVICES -->
+
+            <div class="booking-selection">
+                <h3>YOUR SERVICES</h3>
+
+                <ul id="booking-services"></ul>
+
+                <p id="selectedServicesName">
+                    No services selected.
+                </p>
+            </div>
+
+
+            <!-- SELECTED BARBER -->
+
+            <div class="booking-selected-barber">
+                <h3>YOUR BARBER</h3>
+
+                <p id="selected-barber-name">
+                    No barber selected.
+                </p>
+            </div>
+
+
+            <!-- CUSTOMER DETAILS AND APPOINTMENT -->
+
+            <form id="booking-form">
+
+                <!-- SERVICE LOCATION -->
+
+                <div class="service-location">
+
+                    <h3>WHERE WOULD YOU LIKE YOUR SERVICE?</h3>
+
+                    <p>Choose your preferred grooming experience.</p>
+
+                    <div class="location-options">
+
+                        <button
+                            type="button"
+                            class="location-option"
+                            data-location="Shop Visit"
+                            aria-pressed="false"
+                        >
+                            <span>🏪</span>
+                            <strong>COMING TO THE SHOP</strong>
+                            <small>We'll welcome you at our salon.</small>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="location-option"
+                            data-location="Home Service"
+                            aria-pressed="false"
+                        >
+                            <span>🏠</span>
+                            <strong>HOME SERVICE</strong>
+                            <small>We'll bring the grooming experience to you.</small>
+                        </button>
+
+                    </div>
+
+                    <p id="location-message" aria-live="polite">
+                        Please select where you'd like your service.
+                    </p>
+
+                    <!-- HOME ADDRESS -->
+
+                    <div id="home-address-container" hidden>
+
+                        <div class="form-group">
+
+                            <label for="home-address">HOME ADDRESS</label>
+
+                            <textarea
+                                id="home-address"
+                                name="homeAddress"
+                                rows="3"
+                                placeholder="Enter the address where you would like to receive your service."
+                                autocomplete="street-address"
+                                disabled
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CUSTOMER DETAILS -->
+
+                <div class="form-group">
+                    <label for="customer-name">FULL NAME</label>
+
+                    <input
+                        type="text"
+                        id="customer-name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="customer-phone">PHONE NUMBER</label>
+
+                    <input
+                        type="tel"
+                        id="customer-phone"
+                        placeholder="Enter 11-digit phone number"
+                        autocomplete="tel"
+                        inputmode="numeric"
+                        maxlength="11"
+                        pattern="[0-9]{11}"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="customer-email">EMAIL ADDRESS</label>
+
+                    <input
+                        type="email"
+                        id="customer-email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="appointment-date">APPOINTMENT DATE</label>
+
+                    <input
+                        type="date"
+                        id="appointment-date"
+                        required
+                    >
+                </div>
+
+
+                <!-- CUSTOM APPOINTMENT TIME SLOTS -->
+
+                <div class="form-group">
+                    <label>APPOINTMENT TIME</label>
+
+                    <p class="time-slot-instruction">
+                        Select an available appointment time.
+                    </p>
+
+                    <div
+                        id="appointment-time-slots"
+                        class="time-slots"
+                    ></div>
+
+                    <p
+                        id="time-slot-message"
+                        class="time-slot-message"
+                    >
+                        Select your services first to view available times.
+                    </p>
+
+                    <input
+                        type="hidden"
+                        id="appointment-time"
+                        name="appointment-time"
+                        required
+                    >
+                </div>
+
+
+                <!-- SUBMIT BOOKING -->
+
+                <button type="submit" class="submit-booking">
+                    CONFIRM BOOKING REQUEST →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= REVIEWS SECTION ================= -->
+
+    <section class="reviews-section" id="reviews">
+
+        <div class="simple-section-heading">
+            <p>WHAT OUR CLIENTS SAY</p>
+
+            <h2>CLIENT REVIEWS</h2>
+
+            <span>
+                Great cuts. Great experiences. Happy clients.
+            </span>
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT SECTION ================= -->
+
+    <section class="contact-section" id="contact">
+
+        <div class="simple-section-heading">
+            <p>GET IN TOUCH</p>
+
+            <h2>CONTACT US AT...</h2>
+
+            <p>cutsandcrown@gmail.com</p>
+
+            <h2>OR</h2>
+
+            <p>+234 813 370 2600</p>
+
+            <span>
+                We look forward to welcoming you.
+            </span>
+        </div>
+
+    </section>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
 </body>
 </html>

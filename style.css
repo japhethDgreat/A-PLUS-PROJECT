@@ -1,132 +1,131 @@
-  * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* ==================================================
+   1. GENERAL STYLING
+================================================== */
 
-        body {
-            backgroun-color: #111;
-            font-family: Arial, sans-serif;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /* NAVBAR */
-        nav {
-            height: 70px;
-            width: 100%;
-            background-color: black;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 10%;
-            border-bottom: 1px solid gold;
-        }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
 
-        /* LOGO */
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: white;
-            text-decoration: none;
-           
-        }
+body {
+    background-color: white;
+    font-family: Arial, sans-serif;
+}
 
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1;
-        }
 
-        .logo-text strong {
-            font-size: 16px;
-            letter-spacing: 1px;
-        }
+/* ==================================================
+   2. NAVIGATION BAR
+================================================== */
 
-        .logo-text span {
-            color: #999;
-            font-size: 7px;
-            letter-spacing: 3px;
-            margin-top: 4px;
-        }
-
-        /* NAV LINKS */
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #ddd;
-            text-decoration: none;
-            font-size: 13px;
-            transition: 0.3s;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: #e0b544;
-        }
-
-        /* ACTIVE LINK */
-        .nav-links .active {
-            color: #e0b544;
-        }
-
-        .nav-links .active::after {
-            content: "";
-            position: absolute;
-            width: 28px;
-            height: 2px;
-            background-color: #e0b544;
-            left: 50%;
-            bottom: -12px;
-            transform: translateX(-50%);
-        }
-
-        /* BOOK BUTTON */
-        .book-btn {
-            background-color: #e0b544;
-            color: #111;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 25px;
-            font-size: 12px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .book-btn:hover {
-            background-color: #f0c85b;
-            transform: translateY(-2px);
-        }
-
-      /* HERO SECTION */
-
-.hero {
-    height: 90vh;
-    min-height: 600px;
-
+nav {
+    height: 70px;
+    width: 100%;
+    background-color: black;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    border-bottom: 1px solid gold;
+    position: relative;
+    z-index: 100;
+}
 
-    padding: 0 8%;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+}
 
-    background-image: 
+.logo img {
+    object-fit: contain;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo-text strong {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.logo-text span {
+    color: #999;
+    font-size: 7px;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: #e0b544;
+}
+
+.nav-links .active::after {
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 2px;
+    background-color: #e0b544;
+    left: 50%;
+    bottom: -12px;
+    transform: translateX(-50%);
+}
+
+
+/* ==================================================
+   3. HERO SECTION
+================================================== */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 60px 8%;
+
+    background:
         linear-gradient(
             to right,
-            rgba(0, 0, 0, 0.9),
-            rgba(0, 0, 0, 0.5),
-            rgba(0, 0, 0, 0.2)
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.35)
         ),
-        url("images/barber-hero.jpg");
+        url("images/hero.png");
 
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 .hero-content {
+    flex: 1;
     max-width: 650px;
     color: white;
 }
@@ -160,6 +159,7 @@
 .hero-buttons {
     display: flex;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 .hero-buttons a {
@@ -179,12 +179,1043 @@
     background-color: white;
 }
 
-.btn-secondary {
-   background-color:#d4af37;
-    color:#111 ;
+
+/* ==================================================
+   4. HERO SLIDESHOW
+================================================== */
+
+.hero-slideshow {
+    position: relative;
+    flex: 0 1 500px;
+    width: 100%;
+    max-width: 500px;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 15px;
 }
 
-.btn-secondary:hover {
-    background-color: white;
-   
+.hero-slideshow img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: slideshow 36s infinite;
 }
+
+.hero-slideshow img:nth-child(1) { animation-delay: 0s; }
+.hero-slideshow img:nth-child(2) { animation-delay: 3s; }
+.hero-slideshow img:nth-child(3) { animation-delay: 6s; }
+.hero-slideshow img:nth-child(4) { animation-delay: 9s; }
+.hero-slideshow img:nth-child(5) { animation-delay: 12s; }
+.hero-slideshow img:nth-child(6) { animation-delay: 15s; }
+.hero-slideshow img:nth-child(7) { animation-delay: 18s; }
+.hero-slideshow img:nth-child(8) { animation-delay: 21s; }
+.hero-slideshow img:nth-child(9) { animation-delay: 24s; }
+.hero-slideshow img:nth-child(10) { animation-delay: 27s; }
+.hero-slideshow img:nth-child(11) { animation-delay: 30s; }
+.hero-slideshow img:nth-child(12) { animation-delay: 33s; }
+
+@keyframes slideshow {
+    0% { opacity: 0; }
+    2% { opacity: 1; }
+    8% { opacity: 1; }
+    10% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+
+/* ==================================================
+   5. SERVICES SECTION
+================================================== */
+
+.service-list {
+    position: relative;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        url("images/service hero.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #101010;
+    padding: 100px 7%;
+    color: white;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.service-heading > p:first-child {
+    color: #c49a50;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.service-heading h2 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.service-heading h2 span {
+    color: #c49a50;
+}
+
+.service-heading > p:last-child {
+    color: #a5a5a5;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   6. SERVICE GRID
+================================================== */
+
+.service-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.service-card {
+    background-color: #1b1b1b;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #c49a50;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.service-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.05);
+}
+
+.service-info {
+    padding: 25px;
+}
+
+.service-info h3 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 13px;
+    color: white;
+}
+
+.service-info p {
+    color: #a5a5a5;
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 75px;
+    margin-bottom: 22px;
+}
+
+.add-service-btn {
+    background: transparent;
+    border: 1px solid #c49a50;
+    border-radius: 25px;
+    color: #c49a50;
+    padding: 11px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-service-btn:hover {
+    background: #c49a50;
+    color: black;
+}
+
+.add-service-btn.selected {
+    background: #c49a50;
+    color: black;
+}
+
+.add-service-btn.selected:hover {
+    background: transparent;
+    color: white;
+    border-color: white;
+}
+
+
+/* ==================================================
+   7. CUSTOM GROOMING PACKAGE
+================================================== */
+
+.custom-package {
+    max-width: 1200px;
+    margin: 60px auto 0;
+}
+
+.package-heading {
+    text-align: center;
+    padding: 35px 20px;
+    border: 1px solid #c49a50;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.package-heading span {
+    color: #c49a50;
+    font-size: 35px;
+}
+
+.package-heading h3 {
+    color: #c49a50;
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.package-heading p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   8. SELECTION SUMMARY
+================================================== */
+
+.selection-summary {
+    margin-top: 30px;
+    padding: 30px;
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.selection-summary h3 {
+    color: #c49a50;
+    margin-bottom: 15px;
+}
+
+#selection-message {
+    color: #aaa;
+    font-size: 14px;
+}
+
+#selected-services {
+    list-style: none;
+    margin-top: 15px;
+}
+
+#selected-services li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #242424;
+    border-left: 3px solid #c49a50;
+    color: white;
+    font-size: 14px;
+}
+
+.remove-service {
+    background: transparent;
+    border: none;
+    color: #e0b544;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.selection-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.selection-actions button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#clear-services {
+    background: #333;
+    color: white;
+}
+
+#clear-services:hover {
+    background: #555;
+}
+
+#proceed-booking {
+    background: #c49a50;
+    color: black;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#proceed-booking:hover:not(:disabled) {
+    background: white;
+    transform: translateY(-2px);
+}
+
+#proceed-booking:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ==================================================
+   9. OUR BARBERS SECTION
+================================================== */
+
+.barbers-section {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.25)
+        ),
+        url("images/barber hero.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    padding: 80px 5%;
+}
+
+.barbers-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.barbers-heading p {
+    color: #c9a45c;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.barbers-heading h2 {
+    color: white;
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.barbers-heading span {
+    color: #ddd;
+    font-size: 16px;
+}
+
+
+/* BARBERS GRID */
+
+.barbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.barber-card {
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.barber-card:hover {
+    transform: translateY(-8px);
+}
+
+.barber-card.chosen-barber {
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+}
+
+.barber-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.barber-info {
+    padding: 22px;
+    text-align: center;
+    border-bottom: 2px solid #d4af37;
+}
+
+.barber-info h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.barber-info p {
+    color: #d4af37;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.select-barber-btn {
+    background: #c49a50;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.select-barber-btn:hover {
+    background: white;
+}
+
+.chosen-barber .select-barber-btn {
+    background: white;
+}
+
+
+/* ==================================================
+   10. BARBER INSTRUCTION
+================================================== */
+
+.barber-instruction {
+    text-align: center;
+    margin-top: 45px;
+    padding-bottom: 10px;
+}
+
+.barber-instruction h1 {
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.word1,
+.word3,
+.word5 {
+    color: #c9a45c;
+}
+
+.word2,
+.word4,
+.word6 {
+    color: white;
+}
+
+
+/* ==================================================
+   11. FINAL BOOKING BUTTON
+================================================== */
+
+.final-booking-action {
+    max-width: 800px;
+    margin: 35px auto 0;
+    padding: 30px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid #c49a50;
+    border-radius: 12px;
+}
+
+.final-booking-action[hidden] {
+    display: none !important;
+}
+
+.final-booking-action p {
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#proceed-booking:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+
+/* ==================================================
+   12. BOOKING FORM
+================================================== */
+
+.booking-form-container {
+    max-width: 800px;
+    margin: 50px auto 0;
+    padding: 35px;
+    background: rgba(0, 0, 0, 0.88);
+    border: 1px solid #c49a50;
+    border-radius: 12px;
+    color: white;
+}
+
+.booking-form-container > h2 {
+    color: #c49a50;
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.booking-intro {
+    color: #bbb;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* SELECTED SERVICES AND BARBER */
+
+.booking-selection,
+.booking-selected-barber {
+    background: #202020;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.booking-selection h3,
+.booking-selected-barber h3 {
+    color: #c49a50;
+    margin-bottom: 12px;
+}
+
+.booking-selection ul {
+    list-style: none;
+    padding: 0;
+}
+
+.booking-selection ul li {
+    color: white;
+    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid #383838;
+}
+
+.booking-selection ul li:last-child {
+    border-bottom: none;
+}
+
+.booking-selection .empty-services {
+    color: #888;
+    font-weight: normal;
+}
+
+.booking-selected-barber p {
+    color: white;
+    font-size: 14px;
+}
+
+
+/* FORM INPUTS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #c49a50;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 6px;
+    border: 1px solid #555;
+    background: #202020;
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #c49a50;
+}
+
+.form-group input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(1);
+}
+
+
+/* SUBMIT BUTTON */
+
+.submit-booking {
+    width: 100%;
+    padding: 16px;
+    background: #c49a50;
+    color: black;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-booking:hover {
+    background: white;
+}
+
+
+/* ==================================================
+   13. SERVICE LOCATION SELECTION
+================================================== */
+
+.service-location {
+    margin: 30px 0;
+    padding: 22px;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.service-location h3 {
+    margin-bottom: 10px;
+}
+
+.service-location > p {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.location-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.location-option {
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 20px 12px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s ease;
+    font-family: inherit;
+}
+
+.location-option:hover {
+    border-color: #c9a45c;
+    transform: translateY(-3px);
+}
+
+.location-option.active {
+    border: 1px solid #c9a45c;
+    background: #302819;
+}
+
+.location-option span {
+    font-size: 27px;
+}
+
+.location-option strong {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.location-option small {
+    color: #aaa;
+    font-size: 12px;
+    text-align: center;
+}
+
+#location-message {
+    color: #c9a45c;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+
+/* HOME ADDRESS */
+
+#home-address-container {
+    margin-top: 20px;
+}
+
+#home-address-container[hidden] {
+    display: none !important;
+}
+
+#home-address {
+    width: 100%;
+    min-height: 100px;
+    padding: 13px;
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 7px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+}
+
+#home-address:focus {
+    border-color: #c9a45c;
+}
+
+#home-address::placeholder {
+    color: #888;
+}
+
+
+/* ==================================================
+   14. APPOINTMENT TIME SLOTS
+================================================== */
+
+.time-slot-instruction {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.time-slot-btn {
+    padding: 13px 8px;
+    background: #202020;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.time-slot-btn:hover {
+    border-color: #c49a50;
+    color: #c49a50;
+}
+
+.time-slot-btn.selected {
+    background: #c49a50;
+    color: #111;
+    border-color: #c49a50;
+    font-weight: bold;
+}
+
+.time-slot-message {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+
+/* ==================================================
+   15. REVIEWS AND CONTACT
+================================================== */
+
+.reviews-section,
+.contact-section {
+    background: #111;
+    padding: 90px 7%;
+    text-align: center;
+    color: white;
+    border-top: 1px solid #333;
+}
+
+.simple-section-heading p {
+    color: #c49a50;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.simple-section-heading h2 {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.simple-section-heading span {
+    color: #aaa;
+    font-size: 15px;
+}
+
+
+/* ==================================================
+   16. HIDDEN ELEMENTS
+================================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   17. RESPONSIVENESS - TABLETS
+================================================== */
+
+@media (max-width: 992px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero {
+        gap: 30px;
+        padding: 60px 5%;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-slideshow {
+        flex: 0 1 42%;
+        height: 400px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .barbers-grid {
+        gap: 20px;
+    }
+
+}
+
+
+/* ==================================================
+   18. RESPONSIVENESS - MOBILE
+================================================== */
+
+@media (max-width: 600px) {
+
+    /* NAVIGATION */
+
+    nav {
+        padding: 0 5%;
+        height: 65px;
+    }
+
+    .logo img {
+        width: 42px;
+    }
+
+    .logo-text strong {
+        font-size: 14px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 70px 6%;
+        gap: 40px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-text {
+        font-size: 16px;
+    }
+
+    .hero-buttons a {
+        padding: 13px 18px;
+        font-size: 13px;
+    }
+
+    .hero-slideshow {
+        width: 100%;
+        max-width: 100%;
+        height: 350px;
+        flex: none;
+    }
+
+
+    /* SERVICES */
+
+    .service-list {
+        padding: 75px 6%;
+    }
+
+    .service-heading h2 {
+        font-size: 28px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .service-card img {
+        height: 220px;
+    }
+
+    .service-info p {
+        min-height: auto;
+    }
+
+    .package-heading h3 {
+        font-size: 19px;
+    }
+
+    .selection-summary {
+        padding: 20px;
+    }
+
+    .selection-actions {
+        flex-direction: column;
+    }
+
+    .selection-actions button {
+        width: 100%;
+    }
+
+
+    /* BARBERS */
+
+    .barbers-section {
+        padding: 70px 6%;
+    }
+
+    .barbers-heading h2 {
+        font-size: 32px;
+    }
+
+    .barbers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .barber-card img {
+        height: 350px;
+    }
+
+    .barber-instruction h1 {
+        font-size: 23px;
+        letter-spacing: 1px;
+    }
+
+
+    /* FINAL BOOKING BUTTON */
+
+    .final-booking-action {
+        padding: 25px 15px;
+    }
+
+    #proceed-booking {
+        width: 100%;
+    }
+
+
+    /* BOOKING FORM */
+
+    .booking-form-container {
+        padding: 22px;
+    }
+
+    .booking-form-container > h2 {
+        font-size: 22px;
+    }
+
+
+    /* SERVICE LOCATION */
+
+    .location-options {
+        grid-template-columns: 1fr;
+    }
+
+    .service-location {
+        padding: 16px;
+    }
+
+
+    /* APPOINTMENT TIME SLOTS */
+
+    .time-slots {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+
+    /* REVIEWS AND CONTACT */
+
+    .reviews-section,
+    .contact-section {
+        padding: 70px 6%;
+    }
+
+    .simple-section-heading h2 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* ==================================================
+   END OF STYLESHEET
+================================================== */
