@@ -1,9 +1,222 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // ==================================================
+    // 1. SERVICE PRICES AND DURATIONS
+    // ==================================================
+
+    const serviceCatalog = {
+        "Classic Haircut": {
+            shop: 4500,
+            home: 7000,
+            duration: 45
+        },
+        "Beard Grooming": {
+            shop: 3000,
+            home: 5000,
+            duration: 30
+        },
+        "Hair Washing": {
+            shop: 2500,
+            home: 4000,
+            duration: 20
+        },
+        "Hair Dyeing": {
+            shop: 6000,
+            home: 9000,
+            duration: 60
+        },
+        "Facial Treatment": {
+            shop: 10000,
+            home: 15000,
+            duration: 60
+        },
+        "Hair Restoration": {
+            shop: 15000,
+            home: 22000,
+            duration: 90
+        },
+        "Hair Styling": {
+            shop: 5000,
+            home: 8000,
+            duration: 30
+        },
+        "Hot Towel Shave": {
+            shop: 4500,
+            home: 7000,
+            duration: 30
+        },
+        "Scalp Massage": {
+            shop: 4000,
+            home: 6500,
+            duration: 20
+        },
+        "Manicure": {
+            shop: 5000,
+            home: 8000,
+            duration: 40
+        },
+        "Deep Pore Cleansing": {
+            shop: 9000,
+            home: 14000,
+            duration: 50
+        },
+        "Facials": {
+            shop: 12000,
+            home: 18000,
+            duration: 60
+        }
+    };
+
 
     // ==================================================
-    // 1. NAVIGATION
+    // 2. GENERAL SETTINGS
+    // ==================================================
+
+    const openingTime = 8;
+    const closingTime = 20;
+
+    let selectedServices = [];
+    let selectedBarber = null;
+    let selectedLocation = "";
+
+    const naira = new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    });
+
+    function formatMoney(amount) {
+        return naira.format(amount);
+    }
+
+    function formatDuration(minutes) {
+        const hours = Math.floor(minutes / 60);
+        const remainingMinutes = minutes % 60;
+
+        if (hours === 0) {
+            return `${remainingMinutes} minutes`;
+        }
+
+        if (remainingMinutes === 0) {
+            return `${hours} ${hours === 1 ? "hour" : "hours"}`;
+        }
+
+        return `${hours} ${hours === 1 ? "hour" : "hours"} ${remainingMinutes} minutes`;
+    }
+
+    function getLocalDate() {
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function getSelectedPriceType() {
+        return selectedLocation === "Home Service" ? "home" : "shop";
+    }
+
+
+    // ==================================================
+    // 3. ADD PRICE DISPLAY STYLING
+    // ==================================================
+
+    const priceStyles = document.createElement("style");
+
+    priceStyles.textContent = `
+        .service-price {
+            color: #c49a50;
+            font-size: 17px;
+            font-weight: bold;
+            margin: 12px 0 5px;
+        }
+
+        .service-duration {
+            color: #aaa;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .price-summary {
+            margin-top: 20px;
+            padding: 20px;
+            background: #202020;
+            border: 1px solid #c49a50;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .price-summary p {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .price-summary strong {
+            color: #c49a50;
+        }
+
+        .price-summary .total-line {
+            border-top: 1px solid #555;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .booking-price-summary {
+            margin-bottom: 20px;
+        }
+
+        .booking-price-summary h3 {
+            color: #c49a50;
+            margin-bottom: 12px;
+        }
+
+        .booking-price-summary p {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 10px 0;
+            color: white;
+            font-size: 14px;
+        }
+
+        .booking-price-summary .total-line {
+            border-top: 1px solid #555;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .booking-price-summary .total-line strong {
+            color: #c49a50;
+        }
+
+        .time-slot-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .price-note {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+    `;
+
+    document.head.appendChild(priceStyles);
+
+
+    // ==================================================
+    // 4. NAVIGATION
     // ==================================================
 
     const navLinks = document.querySelectorAll(".nav-links a");
@@ -24,7 +237,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    // 2. SERVICES SELECTION
+    // 5. GET HTML ELEMENTS
     // ==================================================
 
     const serviceButtons = document.querySelectorAll(".add-service-btn");
@@ -44,63 +257,29 @@ document.addEventListener("DOMContentLoaded", function () {
     const selectedServicesName =
         document.getElementById("selectedServicesName");
 
-    const appointmentDurationDisplay =
-        document.getElementById("appointment-duration");
+    const barberCards =
+        document.querySelectorAll(".barber-card");
 
-    let selectedServices = [];
+    const selectedBarberName =
+        document.getElementById("selected-barber-name");
 
+    const finalBookingAction =
+        document.getElementById("final-booking-action");
 
-    // ==================================================
-    // 3. APPOINTMENT DURATION CALCULATION
-    // ==================================================
+    const proceedBookingButton =
+        document.getElementById("proceed-booking");
 
-    function getAppointmentDuration() {
+    const bookingFormContainer =
+        document.getElementById("booking-form-container");
 
-        const serviceCount = selectedServices.length;
+    const bookingForm =
+        document.getElementById("booking-form");
 
-        if (serviceCount === 0) {
-            return 0;
-        }
+    const appointmentDate =
+        document.getElementById("appointment-date");
 
-        if (serviceCount === 1) {
-            return 1;
-        }
-
-        if (serviceCount === 2) {
-            return 2;
-        }
-
-        return 3;
-
-    }
-
-
-    function updateAppointmentDuration() {
-
-        if (!appointmentDurationDisplay) {
-            return;
-        }
-
-        const duration = getAppointmentDuration();
-
-        if (duration === 0) {
-
-            appointmentDurationDisplay.textContent =
-                "Select services to see appointment duration.";
-
-            return;
-
-        }
-
-        appointmentDurationDisplay.textContent =
-            `Estimated Appointment Duration: ${duration} ${duration === 1 ? "hour" : "hours"}`;
-
-    }
-
-
-    // ==================================================
-    // 4. APPOINTMENT TIME SLOTS
-    // ==================================================
+    const appointmentTimeInput =
+        document.getElementById("appointment-time");
 
     const timeSlotsContainer =
         document.getElementById("appointment-time-slots");
@@ -108,17 +287,259 @@ document.addEventListener("DOMContentLoaded", function () {
     const timeSlotMessage =
         document.getElementById("time-slot-message");
 
-    const appointmentTimeInput =
-        document.getElementById("appointment-time");
+    const customerName =
+        document.getElementById("customer-name");
+
+    const customerPhone =
+        document.getElementById("customer-phone");
+
+    const customerEmail =
+        document.getElementById("customer-email");
+
+    const locationButtons =
+        document.querySelectorAll(".location-option");
+
+    const locationMessage =
+        document.getElementById("location-message");
+
+    const homeAddressContainer =
+        document.getElementById("home-address-container");
+
+    const homeAddress =
+        document.getElementById("home-address");
 
 
-    // SALON OPENING AND CLOSING HOURS
+    // ==================================================
+    // 6. CREATE PRICE SUMMARY ELEMENTS
+    // ==================================================
 
-    const openingTime = 9;
-    const closingTime = 18;
+    // MAIN SERVICE SELECTION SUMMARY
+
+    const selectionSummary =
+        document.querySelector(".selection-summary");
+
+    const mainPriceSummary =
+        document.createElement("div");
+
+    mainPriceSummary.className = "price-summary";
+    mainPriceSummary.id = "main-price-summary";
+
+    selectionSummary.appendChild(mainPriceSummary);
 
 
-    // CONVERT 24-HOUR TIME TO 12-HOUR DISPLAY
+    // BOOKING FORM PRICE SUMMARY
+
+    const bookingSelection =
+        document.querySelector(".booking-selection");
+
+    const bookingPriceSummary =
+        document.createElement("div");
+
+    bookingPriceSummary.className =
+        "price-summary booking-price-summary";
+
+    bookingPriceSummary.id = "booking-price-summary";
+
+    bookingSelection.appendChild(bookingPriceSummary);
+
+
+    // ==================================================
+    // 7. CALCULATE TOTAL PRICE
+    // ==================================================
+
+    function getTotalPrice() {
+
+        const priceType = getSelectedPriceType();
+
+        return selectedServices.reduce((total, service) => {
+
+            return total + serviceCatalog[service][priceType];
+
+        }, 0);
+
+    }
+
+
+    // ==================================================
+    // 8. CALCULATE TOTAL DURATION
+    // ==================================================
+
+    function getAppointmentDuration() {
+
+        return selectedServices.reduce((total, service) => {
+
+            return total + serviceCatalog[service].duration;
+
+        }, 0);
+
+    }
+
+
+    // ==================================================
+    // 9. DISPLAY SERVICE PRICES ON SERVICE CARDS
+    // ==================================================
+
+    function displayServiceCardPrices() {
+
+        serviceButtons.forEach(button => {
+
+            const service = button.dataset.service;
+
+            const serviceCard =
+                button.closest(".service-card");
+
+            if (!serviceCatalog[service] || !serviceCard) {
+                return;
+            }
+
+            let priceDisplay =
+                serviceCard.querySelector(".service-price");
+
+            let durationDisplay =
+                serviceCard.querySelector(".service-duration");
+
+            if (!priceDisplay) {
+
+                priceDisplay = document.createElement("p");
+
+                priceDisplay.className = "service-price";
+
+                button.parentElement.insertBefore(
+                    priceDisplay,
+                    button
+                );
+
+            }
+
+            if (!durationDisplay) {
+
+                durationDisplay = document.createElement("p");
+
+                durationDisplay.className = "service-duration";
+
+                button.parentElement.insertBefore(
+                    durationDisplay,
+                    button
+                );
+
+            }
+
+            const priceType = getSelectedPriceType();
+
+            priceDisplay.textContent =
+                `${formatMoney(serviceCatalog[service][priceType])} — ${selectedLocation === "Home Service" ? "Home Service" : "Shop Visit"}`;
+
+            durationDisplay.textContent =
+                `Estimated duration: ${formatDuration(serviceCatalog[service].duration)}`;
+
+        });
+
+    }
+
+
+    // ==================================================
+    // 10. UPDATE PRICE SUMMARIES
+    // ==================================================
+
+    function updatePriceSummaries() {
+
+        const total = getTotalPrice();
+
+        const duration = getAppointmentDuration();
+
+        const priceType = getSelectedPriceType();
+
+        if (selectedServices.length === 0) {
+
+            mainPriceSummary.innerHTML = `
+                <p>
+                    <span>Estimated total</span>
+                    <strong>${formatMoney(0)}</strong>
+                </p>
+                <p class="price-note">
+                    Add services to calculate your total.
+                </p>
+            `;
+
+            bookingPriceSummary.innerHTML = `
+                <p>
+                    <span>Estimated total</span>
+                    <strong>${formatMoney(0)}</strong>
+                </p>
+            `;
+
+            return;
+
+        }
+
+        mainPriceSummary.innerHTML = `
+            <p>
+                <span>Service location</span>
+                <strong>${selectedLocation || "Shop Visit (default estimate)"}</strong>
+            </p>
+
+            <p>
+                <span>Number of services</span>
+                <strong>${selectedServices.length}</strong>
+            </p>
+
+            <p>
+                <span>Estimated duration</span>
+                <strong>${formatDuration(duration)}</strong>
+            </p>
+
+            <p class="total-line">
+                <span>Estimated total</span>
+                <strong>${formatMoney(total)}</strong>
+            </p>
+
+            <p class="price-note">
+                ${selectedLocation === "Home Service"
+                    ? "Home service prices are displayed. Travel charges, if applicable, are not included."
+                    : "Shop visit prices are displayed."}
+            </p>
+        `;
+
+        const serviceRows = selectedServices.map(service => {
+
+            return `
+                <p>
+                    <span>${service}</span>
+                    <strong>${formatMoney(serviceCatalog[service][priceType])}</strong>
+                </p>
+            `;
+
+        }).join("");
+
+        bookingPriceSummary.innerHTML = `
+            ${serviceRows}
+
+            <p>
+                <span>Estimated duration</span>
+                <strong>${formatDuration(duration)}</strong>
+            </p>
+
+            <p>
+                <span>Service location</span>
+                <strong>${selectedLocation || "Not selected"}</strong>
+            </p>
+
+            <p class="total-line">
+                <span>Estimated total</span>
+                <strong>${formatMoney(total)}</strong>
+            </p>
+
+            <p class="price-note">
+                This is an estimated service total. Payment will be handled when an online payment system is connected.
+            </p>
+        `;
+
+    }
+
+
+    // ==================================================
+    // 11. APPOINTMENT TIME FORMATTING
+    // ==================================================
 
     function formatTime(hour) {
 
@@ -131,11 +552,58 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // GENERATE AVAILABLE TIME SLOTS
+    // ==================================================
+    // 12. CHECK IF AN APPOINTMENT TIME IS VALID
+    // ==================================================
+
+    function isTimeAvailable(hour, dateValue) {
+
+        const duration = getAppointmentDuration();
+
+        const now = new Date();
+
+        const appointmentEndMinutes =
+            (hour * 60) + duration;
+
+        const closingMinutes =
+            closingTime * 60;
+
+        // Appointment must finish before closing.
+
+        if (
+            hour < openingTime ||
+            appointmentEndMinutes > closingMinutes
+        ) {
+            return false;
+        }
+
+        // For today's date, do not show times that have passed.
+
+        if (dateValue === getLocalDate()) {
+
+            const currentMinutes =
+                now.getHours() * 60 + now.getMinutes();
+
+            const appointmentStartMinutes = hour * 60;
+
+            if (appointmentStartMinutes <= currentMinutes) {
+                return false;
+            }
+
+        }
+
+        return true;
+
+    }
+
+
+    // ==================================================
+    // 13. GENERATE APPOINTMENT TIME SLOTS
+    // ==================================================
 
     function renderTimeSlots() {
 
-        if (!timeSlotsContainer || !timeSlotMessage || !appointmentTimeInput) {
+        if (!timeSlotsContainer || !timeSlotMessage) {
             return;
         }
 
@@ -145,10 +613,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const duration = getAppointmentDuration();
 
+        const dateValue = appointmentDate.value;
 
-        // CHECK IF SERVICES HAVE BEEN SELECTED
-
-        if (duration === 0) {
+        if (selectedServices.length === 0) {
 
             timeSlotMessage.textContent =
                 "Select your services first to view available times.";
@@ -157,33 +624,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+        if (!dateValue) {
 
-        // CALCULATE LATEST STARTING TIME
+            timeSlotMessage.textContent =
+                "Please select an appointment date first.";
 
-        const latestStartTime = closingTime - duration;
+            return;
 
+        }
 
-        // GENERATE HOURLY TIME SLOTS
+        if (dateValue < getLocalDate()) {
 
-        for (
-            let hour = openingTime;
-            hour <= latestStartTime;
-            hour++
-        ) {
+            timeSlotMessage.textContent =
+                "Please select today or a future date.";
+
+            return;
+
+        }
+
+        let availableSlots = 0;
+
+        for (let hour = openingTime; hour < closingTime; hour++) {
+
+            if (!isTimeAvailable(hour, dateValue)) {
+                continue;
+            }
+
+            availableSlots++;
 
             const button = document.createElement("button");
 
             button.type = "button";
 
-            button.classList.add("time-slot-btn");
+            button.className = "time-slot-btn";
 
             button.textContent = formatTime(hour);
 
             button.dataset.time =
                 `${String(hour).padStart(2, "0")}:00`;
-
-
-            // SELECT APPOINTMENT TIME
 
             button.addEventListener("click", function () {
 
@@ -193,21 +671,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 });
 
-
                 this.classList.add("selected");
 
                 appointmentTimeInput.value = this.dataset.time;
 
                 timeSlotMessage.textContent =
-                    `Selected appointment time: ${formatTime(hour)}`;
+                    `Selected appointment time: ${this.textContent}`;
 
             });
-
 
             timeSlotsContainer.appendChild(button);
 
         }
 
+        if (availableSlots === 0) {
+
+            timeSlotMessage.textContent =
+                "There are no remaining appointment times for this date. Please choose another date.";
+
+            return;
+
+        }
 
         timeSlotMessage.textContent =
             "Choose your preferred appointment time.";
@@ -216,7 +700,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    // 5. UPDATE SERVICE DISPLAY
+    // 14. UPDATE SERVICE DISPLAY
     // ==================================================
 
     function updateServicesDisplay() {
@@ -224,13 +708,6 @@ document.addEventListener("DOMContentLoaded", function () {
         selectedServicesList.innerHTML = "";
 
         bookingServicesList.innerHTML = "";
-
-        updateAppointmentDuration();
-
-        renderTimeSlots();
-
-
-        // NO SERVICES SELECTED
 
         if (selectedServices.length === 0) {
 
@@ -242,79 +719,80 @@ document.addEventListener("DOMContentLoaded", function () {
 
             selectedServicesName.classList.add("empty-services");
 
-            return;
+        } else {
 
-        }
+            selectionMessage.textContent =
+                "Your selected services are listed below.";
+
+            selectedServicesName.textContent = "";
+
+            selectedServicesName.classList.remove("empty-services");
+
+            const priceType = getSelectedPriceType();
+
+            selectedServices.forEach(service => {
+
+                // MAIN SELECTION SUMMARY
+
+                const li = document.createElement("li");
+
+                const serviceText = document.createElement("span");
+
+                serviceText.textContent =
+                    `${service} — ${formatMoney(serviceCatalog[service][priceType])}`;
+
+                const removeButton =
+                    document.createElement("button");
+
+                removeButton.textContent = "REMOVE";
+
+                removeButton.className = "remove-service";
+
+                removeButton.type = "button";
+
+                removeButton.addEventListener("click", function () {
+
+                    removeService(service);
+
+                });
+
+                li.appendChild(serviceText);
+
+                li.appendChild(removeButton);
+
+                selectedServicesList.appendChild(li);
 
 
-        // SERVICES SELECTED
+                // BOOKING FORM SERVICE DISPLAY
 
-        selectionMessage.textContent =
-            "Your selected services are listed below.";
+                const bookingLi = document.createElement("li");
 
-        selectedServicesName.textContent = "";
+                bookingLi.textContent =
+                    `${service} — ${formatMoney(serviceCatalog[service][priceType])}`;
 
-        selectedServicesName.classList.remove("empty-services");
-
-
-        selectedServices.forEach(service => {
-
-
-            // MAIN SELECTION SUMMARY
-
-            const li = document.createElement("li");
-
-            const serviceText = document.createElement("span");
-
-            serviceText.textContent = service;
-
-
-            // REMOVE SERVICE BUTTON
-
-            const removeButton = document.createElement("button");
-
-            removeButton.textContent = "REMOVE";
-
-            removeButton.classList.add("remove-service");
-
-            removeButton.type = "button";
-
-
-            removeButton.addEventListener("click", function () {
-
-                removeService(service);
+                bookingServicesList.appendChild(bookingLi);
 
             });
 
+        }
 
-            li.appendChild(serviceText);
+        displayServiceCardPrices();
 
-            li.appendChild(removeButton);
+        updatePriceSummaries();
 
-            selectedServicesList.appendChild(li);
-
-
-            // BOOKING FORM SERVICE DISPLAY
-
-            const bookingLi = document.createElement("li");
-
-            bookingLi.textContent = service;
-
-            bookingServicesList.appendChild(bookingLi);
-
-        });
+        renderTimeSlots();
 
     }
 
 
     // ==================================================
-    // 6. ADD OR REMOVE SERVICE
+    // 15. ADD OR REMOVE SERVICES
     // ==================================================
 
     function removeService(service) {
 
-        selectedServices = selectedServices.filter(item => item !== service);
-
+        selectedServices =
+            selectedServices.filter(item => item !== service);
 
         serviceButtons.forEach(button => {
 
@@ -328,7 +806,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-
         updateServicesDisplay();
 
         updateBookingAvailability();
@@ -336,14 +813,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // ADD SERVICES
-
     serviceButtons.forEach(button => {
 
         button.addEventListener("click", function () {
 
             const service = this.dataset.service;
 
+            if (!serviceCatalog[service]) {
+                return;
+            }
 
             if (selectedServices.includes(service)) {
 
@@ -369,13 +847,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    // 7. CLEAR ALL SERVICES
+    // 16. CLEAR ALL SERVICES
     // ==================================================
 
     clearServicesButton.addEventListener("click", function () {
 
         selectedServices = [];
-
 
         serviceButtons.forEach(button => {
 
@@ -385,7 +862,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-
         updateServicesDisplay();
 
         updateBookingAvailability();
@@ -394,26 +870,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    // 8. BARBER SELECTION
+    // 17. BARBER SELECTION
     // ==================================================
-
-    const barberCards = document.querySelectorAll(".barber-card");
-
-    const selectedBarberName =
-        document.getElementById("selected-barber-name");
-
-    let selectedBarber = null;
-
 
     barberCards.forEach(card => {
 
-        const button = card.querySelector(".select-barber-btn");
-
+        const button =
+            card.querySelector(".select-barber-btn");
 
         button.addEventListener("click", function () {
 
             const barber = card.dataset.barber;
-
 
             // DESELECT CURRENT BARBER
 
@@ -434,7 +901,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
-
             // REMOVE PREVIOUS BARBER SELECTION
 
             barberCards.forEach(otherCard => {
@@ -447,7 +913,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 otherButton.textContent = "SELECT BARBER";
 
             });
-
 
             // SELECT NEW BARBER
 
@@ -467,24 +932,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    // 9. PROCEED TO BOOKING
+    // 18. BOOKING AVAILABILITY
     // ==================================================
-
-    const finalBookingAction =
-        document.getElementById("final-booking-action");
-
-    const proceedBookingButton =
-        document.getElementById("proceed-booking");
-
-    const bookingFormContainer =
-        document.getElementById("booking-form-container");
-
-
-    // CHECK BOOKING REQUIREMENTS
 
     function updateBookingAvailability() {
 
-        if (selectedServices.length > 0 && selectedBarber !== null) {
+        if (
+            selectedServices.length > 0 &&
+            selectedBarber !== null
+        ) {
 
             finalBookingAction.hidden = false;
 
@@ -499,11 +955,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // OPEN BOOKING FORM
+    // ==================================================
+    // 19. PROCEED TO BOOKING
+    // ==================================================
 
     proceedBookingButton.addEventListener("click", function () {
 
-        if (selectedServices.length === 0 || selectedBarber === null) {
+        if (
+            selectedServices.length === 0 ||
+            selectedBarber === null
+        ) {
 
             alert("Please select at least one service and a barber.");
 
@@ -511,109 +972,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-
-        // UPDATE BOOKING SUMMARY
-
         updateServicesDisplay();
 
         selectedBarberName.textContent = selectedBarber;
 
-
-        // SHOW BOOKING FORM
-
         bookingFormContainer.hidden = false;
 
-
-        // SCROLL TO BOOKING FORM
-
         bookingFormContainer.scrollIntoView({
-
             behavior: "smooth",
-
             block: "start"
-
         });
 
     });
 
 
     // ==================================================
-    // 10. APPOINTMENT DATE VALIDATION
+    // 20. APPOINTMENT DATE VALIDATION
     // ==================================================
-
-    const appointmentDate =
-        document.getElementById("appointment-date");
-
-
-    // GET TODAY'S LOCAL DATE
-
-    function getLocalDate() {
-
-        const today = new Date();
-
-        const year = today.getFullYear();
-
-        const month = String(today.getMonth() + 1).padStart(2, "0");
-
-        const day = String(today.getDate()).padStart(2, "0");
-
-        return `${year}-${month}-${day}`;
-
-    }
-
-
-    // PREVENT PAST DATE SELECTION
 
     appointmentDate.min = getLocalDate();
 
+    appointmentDate.addEventListener("change", function () {
 
-    // ==================================================
-    // 11. BOOKING FORM AND CUSTOMER DETAILS
-    // ==================================================
+        if (this.value < getLocalDate()) {
 
-    const bookingForm =
-        document.getElementById("booking-form");
+            alert("You cannot select a date in the past.");
 
-    const customerName =
-        document.getElementById("customer-name");
+            this.value = "";
 
-    const customerPhone =
-        document.getElementById("customer-phone");
+        }
 
-    const customerEmail =
-        document.getElementById("customer-email");
+        renderTimeSlots();
+
+    });
 
 
     // ==================================================
-    // 12. SHOP VISIT / HOME SERVICE SELECTION
+    // 21. SHOP VISIT / HOME SERVICE
     // ==================================================
-
-    const locationButtons =
-        document.querySelectorAll(".location-option");
-
-    const locationMessage =
-        document.getElementById("location-message");
-
-    const homeAddressContainer =
-        document.getElementById("home-address-container");
-
-    const homeAddress =
-        document.getElementById("home-address");
-
-
-    // TRACK SELECTED LOCATION
-
-    let selectedLocation = "";
-
-
-    // UPDATE LOCATION SELECTION
 
     function updateLocationSelection(location) {
 
         selectedLocation = location;
-
-
-        // UPDATE BUTTON APPEARANCE
 
         locationButtons.forEach(button => {
 
@@ -629,9 +1029,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-
-        // HOME SERVICE SELECTED
-
         if (selectedLocation === "Home Service") {
 
             homeAddressContainer.hidden = false;
@@ -643,12 +1040,7 @@ document.addEventListener("DOMContentLoaded", function () {
             locationMessage.textContent =
                 "Home Service selected. Please enter your home address.";
 
-        }
-
-
-        // SHOP VISIT SELECTED
-
-        else if (selectedLocation === "Shop Visit") {
+        } else if (selectedLocation === "Shop Visit") {
 
             homeAddressContainer.hidden = true;
 
@@ -663,25 +1055,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+        // Update prices when the customer changes location.
+
+        updateServicesDisplay();
+
     }
 
-
-    // LOCATION BUTTON EVENT LISTENERS
 
     locationButtons.forEach(button => {
 
         button.addEventListener("click", function () {
 
-            const location = this.dataset.location;
-
-            updateLocationSelection(location);
+            updateLocationSelection(this.dataset.location);
 
         });
 
     });
 
 
-    // INITIAL LOCATION FIELD SETUP
+    // INITIAL LOCATION SETUP
 
     homeAddressContainer.hidden = true;
 
@@ -691,7 +1083,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    // 13. PHONE NUMBER VALIDATION
+    // 22. PHONE NUMBER VALIDATION
     // ==================================================
 
     customerPhone.addEventListener("input", function () {
@@ -702,15 +1094,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    // 14. BOOKING SUBMISSION
+    // 23. FINAL APPOINTMENT TIME VALIDATION
+    // ==================================================
+
+    function validateSelectedTime() {
+
+        const time = appointmentTimeInput.value;
+
+        if (!time) {
+            return false;
+        }
+
+        const hour = Number(time.split(":")[0]);
+
+        return isTimeAvailable(hour, appointmentDate.value);
+
+    }
+
+
+    // ==================================================
+    // 24. BOOKING FORM SUBMISSION
     // ==================================================
 
     bookingForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
-
-        // CHECK SERVICE SELECTION
+        // CHECK SERVICES
 
         if (selectedServices.length === 0) {
 
@@ -720,8 +1130,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-
-        // CHECK BARBER SELECTION
+        // CHECK BARBER
 
         if (selectedBarber === null) {
 
@@ -731,8 +1140,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-
-        // CHECK SERVICE LOCATION
+        // CHECK LOCATION
 
         if (!selectedLocation) {
 
@@ -744,7 +1152,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
 
         }
-
 
         // CHECK HOME ADDRESS
 
@@ -761,21 +1168,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+        // CHECK DATE
 
-        // CHECK APPOINTMENT DATE
-
-        if (!appointmentDate.value || appointmentDate.value < getLocalDate()) {
+        if (
+            !appointmentDate.value ||
+            appointmentDate.value < getLocalDate()
+        ) {
 
             alert("Please select today or a future date.");
-
-            appointmentDate.value = "";
 
             appointmentDate.focus();
 
             return;
 
         }
-
 
         // CHECK PHONE NUMBER
 
@@ -791,74 +1197,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+        // CHECK CUSTOMER DETAILS
 
-        // COLLECT CUSTOMER DETAILS
+        const customerNameValue =
+            customerName.value.trim();
 
-        const customerNameValue = customerName.value.trim();
+        const customerEmailAddress =
+            customerEmail.value.trim();
 
-        const customerPhoneNumber = phoneNumber;
+        if (!customerNameValue) {
 
-        const customerEmailAddress = customerEmail.value.trim();
+            alert("Please enter your full name.");
 
-        const date = appointmentDate.value;
-
-        const time = appointmentTimeInput.value;
-
-
-        // CHECK REQUIRED DETAILS
-
-        if (
-            !customerNameValue ||
-            !customerPhoneNumber ||
-            !customerEmailAddress ||
-            !date ||
-            !time
-        ) {
-
-            alert("Please complete all booking fields.");
+            customerName.focus();
 
             return;
 
         }
 
-
-        // ==================================================
-        // 15. APPOINTMENT TIME VALIDATION
-        // ==================================================
-
-        const selectedHour = Number(time.split(":")[0]);
-
-        const appointmentDuration = getAppointmentDuration();
-
-        const appointmentEndTime = selectedHour + appointmentDuration;
-
-
-        // ENSURE APPOINTMENT FALLS WITHIN SALON HOURS
-
-        if (
-            selectedHour < openingTime ||
-            appointmentEndTime > closingTime
-        ) {
-
-            alert(
-                "Appointments must start between 9:00 AM and 6:00 PM " +
-                "and finish no later than 6:00 PM."
-            );
-
-            appointmentTimeInput.value = "";
-
-            renderTimeSlots();
-
-            return;
-
-        }
-
-
-        // ==================================================
-        // 16. EMAIL VALIDATION
-        // ==================================================
-
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const emailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailPattern.test(customerEmailAddress)) {
 
@@ -870,20 +1228,46 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+        // CHECK APPOINTMENT TIME
 
-        // ==================================================
-        // 17. BOOKING DETAILS
-        // ==================================================
+        if (!validateSelectedTime()) {
+
+            alert(
+                "Please select a valid appointment time. " +
+                "The selected time may have passed or may no longer fit within our opening hours."
+            );
+
+            renderTimeSlots();
+
+            return;
+
+        }
+
+        // COLLECT APPOINTMENT DETAILS
+
+        const time = appointmentTimeInput.value;
+
+        const totalPrice = getTotalPrice();
+
+        const duration = getAppointmentDuration();
 
         const bookingDetails = {
 
             customerName: customerNameValue,
 
-            customerPhone: customerPhoneNumber,
+            customerPhone: phoneNumber,
 
             customerEmail: customerEmailAddress,
 
-            services: [...selectedServices],
+            services: selectedServices.map(service => ({
+
+                name: service,
+
+                price: serviceCatalog[service][getSelectedPriceType()],
+
+                duration: serviceCatalog[service].duration
+
+            })),
 
             barber: selectedBarber,
 
@@ -893,37 +1277,55 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? homeAddress.value.trim()
                 : "Not applicable",
 
-            appointmentDate: date,
+            appointmentDate: appointmentDate.value,
 
             appointmentTime: time,
 
-            appointmentDuration: appointmentDuration,
+            appointmentDurationMinutes: duration,
 
-            appointmentDurationText:
-                `${appointmentDuration} ${appointmentDuration === 1 ? "hour" : "hours"}`
+            appointmentDuration: formatDuration(duration),
+
+            totalPrice: totalPrice,
+
+            currency: "NGN",
+
+            paymentStatus: "Not paid",
+
+            bookingStatus: "Pending backend submission"
 
         };
 
 
-        // ==================================================
-        // 18. FRONTEND BOOKING TEST
-        // ==================================================
+        // DISPLAY BOOKING DETAILS IN CONSOLE
 
-        console.log("Booking Details:", bookingDetails);
+        console.log("Cuts & Crown Booking Details:", bookingDetails);
 
+
+        // FRONTEND DEMONSTRATION MESSAGE
 
         alert(
-            "Your booking details have been collected successfully. " +
-            "The actual booking submission and email notifications " +
-            "will be connected when the backend is implemented."
+            "Your booking details have been collected successfully!\n\n" +
+            "Services: " + selectedServices.join(", ") + "\n" +
+            "Barber: " + selectedBarber + "\n" +
+            "Location: " + selectedLocation + "\n" +
+            "Date: " + appointmentDate.value + "\n" +
+            "Time: " + time + "\n" +
+            "Duration: " + formatDuration(duration) + "\n" +
+            "Estimated Total: " + formatMoney(totalPrice) +
+            "\n\n" +
+            "IMPORTANT: This is currently a frontend demonstration. " +
+            "Your booking has NOT yet been saved, and no payment has been collected. " +
+            "The Flask and MySQL backend will handle actual bookings and payment integration."
         );
 
     });
 
 
     // ==================================================
-    // 19. INITIAL PAGE SETUP
+    // 25. INITIAL PAGE SETUP
     // ==================================================
+
+    displayServiceCardPrices();
 
     updateServicesDisplay();
 
